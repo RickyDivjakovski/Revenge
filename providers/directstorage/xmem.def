@@ -1,0 +1,15 @@
+LIBRARY xmem
+EXPORTS
+    XMemAllocDefault
+    XMemFreeDefault
+    XMemVirtualAlloc
+    XMemVirtualQuery
+    XMemAllocatePhysicalPages
+    XMemFreePhysicalPages
+    XMemMapPhysicalPages
+    XMemMapPhysicalPagesScatter
+    RevengeReleasePageReservation
+    RevengeCopyPhysicalPages
+    RevengeRetainPhysicalPages
+    RevengeReleasePhysicalPages
+    RevengeGetXMemSnapshot

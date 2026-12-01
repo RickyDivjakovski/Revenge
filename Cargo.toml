@@ -1,0 +1,84 @@
+[package]
+name = "revenge"
+version = "0.1.0"
+edition = "2021"
+build = false
+autoexamples = false
+autotests = false
+
+[dependencies]
+# Simplified Windows dependencies - note we need to be more specific about which features are needed
+windows-sys = { version = "0.61", features = [
+    "Win32_System_Threading",
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Memory",
+    "Win32_System_LibraryLoader",
+    "Win32_System_SystemInformation",
+    "Win32_Storage_FileSystem",
+    "Win32_Storage_Packaging_Appx",
+    "Win32_Graphics_GdiPlus",
+    "Win32_Graphics_Gdi",
+    "Win32_Graphics_Dwm",
+    "Win32_System_IO",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Com"
+] }
+
+# Utility dependencies
+log = "0.4"
+env_logger = "0.10"
+anyhow = "1.0"
+
+[target.'cfg(all(windows, target_arch = "x86_64"))'.dependencies]
+windows = { version = "0.62.2", features = [
+    "Win32_Data_Xml_XmlLite",
+    "Win32_System_Com",
+] }
+
+[dev-dependencies]
+miniz_oxide = "0.9.1"
+opus-pure = "0.2.4"
+
+[[bin]]
+name = "revenge"
+path = "src/main.rs"
+
+[[example]]
+name = "xmem"
+path = "examples/xmem_provider.rs"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "d3d12_xs"
+path = "examples/d3d12_xs_provider.rs"
+crate-type = ["cdylib", "staticlib"]
+
+[[example]]
+name = "revenge_inflate"
+path = "providers/directstorage/inflate.rs"
+crate-type = ["staticlib"]
+
+[[example]]
+name = "revenge_game_window"
+path = "providers/graphics/development/game_window_abi.rs"
+crate-type = ["staticlib"]
+
+[profile.dev]
+opt-level = 0
+debug = true
+rpath = false
+lto = false
+debug-assertions = true
+codegen-units = 16
+
+[profile.release]
+opt-level = 3
+debug = false
+rpath = false
+lto = true
+debug-assertions = false
+codegen-units = 1
+panic = "abort"

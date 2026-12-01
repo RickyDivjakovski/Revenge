@@ -1,0 +1,6 @@
+LIBRARY xcrdapi
+EXPORTS
+    DStorageGetFactory
+    RevengeGetDirectStorageBackgroundDecodeCount
+    RevengeGetDirectStorageDecodeBufferGrowths
+    RevengeGetDirectStorageObservedAffinity

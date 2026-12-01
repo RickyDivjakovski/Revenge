@@ -1,0 +1,7 @@
+LIBRARY xapu
+EXPORTS
+    XApuConnect
+    XApuDisconnect
+    XApuEnqueueCommand
+    XApuDequeueResult
+    XApuGetResultCount

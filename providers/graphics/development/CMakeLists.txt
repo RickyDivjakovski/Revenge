@@ -1,0 +1,68 @@
+cmake_minimum_required(VERSION 3.23)
+project(RevengeDevelopmentGraphics LANGUAGES CXX)
+
+if(NOT MSVC OR NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
+    message(FATAL_ERROR "The development graphics provider requires Windows x64 MSVC")
+endif()
+
+add_library(revenge_graphics SHARED graphics.cpp)
+target_compile_features(revenge_graphics PRIVATE cxx_std_17)
+target_compile_definitions(revenge_graphics PRIVATE REVENGE_GRAPHICS_EXPORTS NOMINMAX WIN32_LEAN_AND_MEAN)
+if(NOT REVENGE_CARGO_TARGET)
+    get_filename_component(REVENGE_CARGO_TARGET "${CMAKE_CURRENT_SOURCE_DIR}/../../../target" ABSOLUTE)
+endif()
+target_link_libraries(revenge_graphics PRIVATE d3d12 d3dcompiler dxgi xaudio2 user32 gdi32 gdiplus dwmapi shlwapi shell32
+    "${REVENGE_CARGO_TARGET}/$<IF:$<CONFIG:Debug>,debug,release>/examples/revenge_game_window.lib"
+    ntdll userenv ws2_32 dbghelp synchronization)
+set_target_properties(revenge_graphics PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/providers")
+
+if(GDK_XBOX_INCLUDE)
+    set(scarlett_header "${GDK_XBOX_INCLUDE}/gen9/d3d12_xs.h")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${scarlett_header}")
+    file(READ "${scarlett_header}" scarlett_sdk)
+    set(guards "")
+    # Initialise unsupported slots with their SDK-declared C++ types. The
+    # provider overrides only the slots it implements against the host.
+    function(guard_table name type)
+        set(table "${type}_Function_Table")
+        string(REGEX MATCH "struct ${table}[ \t\r\n]*\\{[^}]*\\}" body "${scarlett_sdk}")
+        string(REGEX MATCHALL "\\(D3DAPI\\*[ \t\r\n]*[a-zA-Z_0-9]+\\)" fields "${body}")
+        if(NOT fields)
+            message(FATAL_ERROR "Cannot read function table ${table} in the authorised GDKX header")
+        endif()
+        set(result "void guard_${name}(${table}& table) {\n")
+        foreach(field IN LISTS fields)
+            string(REGEX REPLACE "\\(D3DAPI\\*[ \t\r\n]*([a-zA-Z_0-9]+)\\)" "\\1" method "${field}")
+            string(APPEND result "    table.${method} = Unsupported<decltype(table.${method})>::call;\n")
+        endforeach()
+        set(guards "${guards}${result}}\n" PARENT_SCOPE)
+    endfunction()
+    guard_table(device D3D12Device)
+    guard_table(queue D3D12CommandQueue)
+    guard_table(object D3D12Object)
+    guard_table(resource D3D12Resource)
+    guard_table(allocator D3D12CommandAllocator)
+    guard_table(list D3D12CommandList)
+    guard_table(graphics_list D3D12GraphicsCommandList)
+    guard_table(descriptor_heap D3D12DescriptorHeap)
+    guard_table(root D3D12RootSignature)
+    guard_table(pipeline D3D12PipelineState)
+    guard_table(heap D3D12Heap)
+    file(CONFIGURE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/scarlett_guarded_tables.inc" CONTENT "${guards}" @ONLY)
+
+    add_library(scarlett_development SHARED scarlett.cpp scarlett.def desktop_shader.cpp ../scarlett_fence.cpp ../desktop_fence.cpp)
+    target_compile_features(scarlett_development PRIVATE cxx_std_17)
+    target_compile_definitions(scarlett_development PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
+    target_include_directories(scarlett_development PRIVATE .. "${CMAKE_CURRENT_BINARY_DIR}")
+    target_include_directories(scarlett_development SYSTEM PRIVATE "${GDK_XBOX_INCLUDE}/gen9" "${GDK_XBOX_INCLUDE}")
+    target_link_libraries(scarlett_development PRIVATE revenge_graphics d3d12 d3dcompiler dxgi bcrypt
+        "${REVENGE_CARGO_TARGET}/$<IF:$<CONFIG:Debug>,debug,release>/examples/d3d12_xs.lib"
+        ntdll userenv ws2_32 dbghelp synchronization)
+    set_target_properties(scarlett_development PROPERTIES OUTPUT_NAME d3d12_xs
+        RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/providers")
+endif()
+
+add_library(revenge_rdna2 STATIC rdna2_block.cpp)
+target_compile_features(revenge_rdna2 PUBLIC cxx_std_17)
+target_include_directories(revenge_rdna2 PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+target_compile_definitions(revenge_rdna2 PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)
