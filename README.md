@@ -1,5 +1,7 @@
 # Revenge
 
+![Revenge project icon](assets/revenge-icon.png)
+
 Revenge is an independent Windows x64 compatibility project for authorised game development applications. It is unaffiliated with Microsoft, Xbox and game publishers.
 
 The Rust launcher inspects Portable Executable images, checks runtime eligibility and resolves dependencies before handing eligible applications to the Windows loader. Its development runtime can stage explicitly selected providers for an eligible application. Native providers use Direct3D 12 and DXGI for graphics and presentation, Windows memory services for compatible allocations, overlapped I/O for streaming, and an asynchronous XAudio2 playback worker. The source also includes a library for lowering a limited subset of GFX10.3 instruction blocks to HLSL.
