@@ -26,14 +26,6 @@ cmake -S . -B build -A x64
 cmake --build build --config Release
 ```
 
-## Optional GDKX interfaces
-
-The GDKX-facing device, storage, audio and texture-layout providers require an authorised Microsoft GDKX installation. Set `GDK_XBOX_INCLUDE` in the shell to that installation's `xbox/include` directory. This build expects the Scarlett headers from GDKX 261000. [Microsoft GDK development resources](https://learn.microsoft.com/en-us/gaming/gdk/docs/gdk-dev/development-downloads/access-resources)
-
-```powershell
-cmake -S . -B build-gdkx -A x64 "-DGDK_XBOX_INCLUDE=$env:GDK_XBOX_INCLUDE"
-cmake --build build-gdkx --config Release
-Copy-Item -LiteralPath .\target\release\examples\xmem.dll -Destination .\build-gdkx\providers\Release
 ```
 
 The native provider DLLs are built under `build-gdkx/providers/Release`. The CMake build reads the SDK headers from your installation and links against the locally built Rust libraries. If you use a custom Cargo target directory, pass its path as `-DREVENGE_CARGO_TARGET=<path>` at configure time.
