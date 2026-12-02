@@ -1,6 +1,7 @@
 # Revenge
-
-![Revenge project icon](assets/revenge-icon.png)
+<p align="center">
+  ![Revenge project icon](assets/revenge-icon.png)
+</p>
 
 Revenge is an independent Windows x64 compatibility project for authorised game development applications. It is unaffiliated with Microsoft, Xbox and game publishers.
 
