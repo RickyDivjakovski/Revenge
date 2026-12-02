@@ -26,7 +26,46 @@ cmake -S . -B build -A x64
 cmake --build build --config Release
 ```
 
-The native provider DLLs are built under `build-gdkx/providers/Release`. The CMake build reads the SDK headers from your installation and links against the locally built Rust libraries. If you use a custom Cargo target directory, pass its path as `-DREVENGE_CARGO_TARGET=<path>` at configure time.
+## Contributing research
+Hardware -
+amd-sdk
+DLSS
+nvidia-sdk
+streamline SDK
+amd machine readable ISA
+
+Graphics - 
+D3D12MemoryAllocator
+D3D12TranslationLayer
+DirectStorage
+DirectX 12 Agility SDK
+DirectX-Graphics-Samples
+DirectX-Headers
+DirectXShaderCompiler
+DirectX-Specs
+dxc
+dxil-spirv
+vkd3d-proton
+fast-decomp
+proton-dxvk-proton_4.5-GE
+
+Translation/Emulation - 
+bathyal
+Cxbx-Reloaded
+rpcs3
+shadPS4
+sixmoon
+wine
+xenia
+MS GDK
+xmem
+XCL
+
+Other - 
+win32
+windows-rs
+GDK-Public-Documentation
+rdna2-shader-instruction-set-architecture
 
 ## Scope and licences
 
