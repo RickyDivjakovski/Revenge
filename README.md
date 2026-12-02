@@ -27,45 +27,13 @@ cmake --build build --config Release
 ```
 
 ## Contributing research
-Hardware -
-amd-sdk
-DLSS
-nvidia-sdk
-streamline SDK
-amd machine readable ISA
+Hardware -amd-sdk, DLSS, nvidia-sdk, streamline SDK, amd machine readable ISA
 
-Graphics - 
-D3D12MemoryAllocator
-D3D12TranslationLayer
-DirectStorage
-DirectX 12 Agility SDK
-DirectX-Graphics-Samples
-DirectX-Headers
-DirectXShaderCompiler
-DirectX-Specs
-dxc
-dxil-spirv
-vkd3d-proton
-fast-decomp
-proton-dxvk-proton_4.5-GE
+Graphics - D3D12MemoryAllocator, D3D12TranslationLayer, DirectStorage, DirectX 12 Agility SDK, DirectX-Graphics-Samples, DirectX-Headers, DirectXShaderCompiler, DirectX-Specs, dxc, dxil-spirv, vkd3d-proton, fast-decomp, proton-dxvk-proton_4.5-GE
 
-Translation/Emulation - 
-bathyal
-Cxbx-Reloaded
-rpcs3
-shadPS4
-sixmoon
-wine
-xenia
-MS GDK
-xmem
-XCL
+Translation/Emulation - bathyal, Cxbx-Reloaded, rpcs3, shadPS4, sixmoon, wine, xenia, MS GDK, xmem, XCL
 
-Other - 
-win32
-windows-rs
-GDK-Public-Documentation
-rdna2-shader-instruction-set-architecture
+Other - win32 (public), windows-rs, GDK-Public-Documentation, rdna2-shader-instruction-set-architecture
 
 ## Scope and licences
 
